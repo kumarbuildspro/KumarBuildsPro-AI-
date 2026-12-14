@@ -1,0 +1,98 @@
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #191D23;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.app {
+    width: 100%;
+    max-width: 600px;
+    height: 100vh;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #252D38;
+    padding: 20px;
+    text-align: center;
+}
+
+header h2 {
+    color: #55A8FF;
+}
+
+header p {
+    margin-top: 8px;
+    color: #aaa;
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.bot {
+    background: #303B49;
+}
+
+.user {
+    background: #1769AA;
+    margin-left: auto;
+}
+
+footer {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: #252D38;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #1685E8;
+    color: white;
+    font-weight: bold;
+}
+
+
+header button {
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: #1769AA;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.typing {
+    color: #55A8FF;
+    font-style: italic;
+}
