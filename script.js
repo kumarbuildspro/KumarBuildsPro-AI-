@@ -1,76 +1,73 @@
-function sendMessage() {
 
-    let input = document.getElementById("userInput");
-    let message = input.value.trim();
+const API_URL = "https://kumarbuildspro-ai-backend.onrender.com";
 
-    if (message === "") return;
+const chatBox = document.getElementById("chatBox");
+const userInput = document.getElementById("userInput");
 
-    let chatBox = document.getElementById("chatBox");
+function addMessage(message, sender) {
+  const div = document.createElement("div");
 
-    let userMessage = document.createElement("div");
-    userMessage.className = "message user";
-    userMessage.textContent = message;
+  div.className = "message " + sender;
+  div.textContent = message;
 
-    chatBox.appendChild(userMessage);
-    input.value = "";
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
 
-    let typing = document.createElement("div");
-    typing.className = "message bot typing";
-    typing.textContent = "AI is typing...";
+async function sendMessage() {
+  const message = userInput.value.trim();
 
-    chatBox.appendChild(typing);
+  if (!message) return;
 
-    chatBox.scrollTop = chatBox.scrollHeight;
+  addMessage(message, "user");
+  userInput.value = "";
 
-    setTimeout(function() {
+  const loading = document.createElement("div");
+  loading.className = "message bot";
+  loading.textContent = "KumarBuildsPro AI is thinking...";
+  chatBox.appendChild(loading);
 
-        let text = message.toLowerCase();
-        let reply = "";
+  try {
+    const response = await fetch(API_URL + "/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: message })
+    });
 
-        if (text.includes("hello") || text.includes("hi")) {
-            reply = "Hello! Welcome to KumarBuildsPro AI.";
-        }
-        else if (text.includes("name")) {
-            reply = "My name is KumarBuildsPro AI.";
-        }
-        else if (text.includes("html")) {
-            reply = "HTML is used to create web pages.";
-        }
-        else if (text.includes("css")) {
-            reply = "CSS is used to design web pages.";
-        }
-        else if (text.includes("javascript")) {
-            reply = "JavaScript makes websites interactive.";
-        }
-        else {
-            reply = "I am learning! Please ask about HTML, CSS or JavaScript.";
-        }
+    const data = await response.json();
 
-        typing.textContent = reply;
-        typing.classList.remove("typing");
+    loading.remove();
 
-        chatBox.scrollTop = chatBox.scrollHeight;
+    if (!response.ok) {
+      throw new Error(data.error || "Server error");
+    }
 
-    }, 1000);
+    addMessage(data.reply, "bot");
+
+  } catch (error) {
+    loading.remove();
+    addMessage(
+      "Connection error! Please try again.",
+      "bot"
+    );
+
+    console.error(error);
+  }
 }
 
 function newChat() {
+  chatBox.innerHTML = "";
 
-    let chatBox = document.getElementById("chatBox");
-
-    chatBox.innerHTML = `
-        <div class="message bot">
-            Hello! Welcome to KumarBuildsPro AI.
-            How can I help you?
-        </div>
-    `;
-
+  addMessage(
+    "Welcome to KumarBuildsPro AI! How can I help you?",
+    "bot"
+  );
 }
 
-document.getElementById("userInput").addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-
+userInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
